@@ -12,12 +12,17 @@ Website katalog kue homemade, hampers, dan artisan bakery dengan pemesanan langs
 - **Keranjang & checkout WhatsApp** — pesanan otomatis dirangkai menjadi pesan WhatsApp ke admin.
 - **Halaman admin tanpa database** — tambah, ubah, hapus produk langsung dari browser (`/admin`), data tersimpan di localStorage.
 - **Desain responsif** — tampilan rapi di desktop maupun mobile.
+- **Menu mobile beranimasi** — tombol hamburger berputar membuka *dropdown sheet* lembut yang melayang di atas konten (tanpa menggeser hero).
 
 ## 📸 Tampilan
 
 | Desktop | Mobile |
 | :---: | :---: |
 | ![Tampilan Desktop](screenshot-desktop.png) | ![Tampilan Mobile](screenshot-mobile.png) |
+
+**Menu navigasi mobile (terbuka)** — dropdown sheet dengan animasi *fade-slide* dan item muncul bertahap:
+
+![Menu Mobile](screenshot-menu.png)
 
 ## 🛠 Teknologi
 
