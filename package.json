@@ -1,0 +1,8 @@
+{
+  "name": "05-katalog-kue-hampers",
+  "version": "1.0.0",
+  "description": "Dapur Laras Hampers - Website Demo & Admin No-DB",
+  "scripts": {
+    "start": "serve ."
+  }
+}

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Dapur Laras Hampers</title>
+  <script src="./tailwind.js"></script>
+  <script>
+    if (!window.tailwind) {
+      document.write('<script src="https://cdn.tailwindcss.com"><\/script>');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-neutral-50 text-neutral-900 antialiased min-h-screen">
+
+  <!-- ================= PIN AUTH ================= -->
+  <div id="auth-lock" class="fixed inset-0 z-50 bg-neutral-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-8 max-w-sm w-full border border-neutral-200 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-2xl bg-neutral-900 text-white flex items-center justify-center mx-auto mb-4 text-xl">
+        ⚙️
+      </div>
+      <h2 class="font-bold text-lg text-neutral-900">Dapur Laras Hampers</h2>
+      <p class="text-xs text-neutral-500 mt-1 mb-6">Masukkan PIN untuk mengelola website</p>
+      
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <input id="pin-input" type="password" maxlength="6" autofocus placeholder="••••" 
+          class="w-full text-center tracking-[0.8em] text-2xl font-mono py-3 rounded-2xl border-2 border-neutral-200 focus:border-neutral-900 outline-none transition" />
+        <p id="pin-error" class="text-red-500 text-xs hidden font-medium">PIN salah! Coba default: 1234</p>
+        <button type="submit" class="w-full bg-neutral-900 hover:bg-neutral-800 text-white font-semibold text-xs py-3.5 rounded-xl transition">
+          Buka Panel
+        </button>
+      </form>
+      <div class="mt-5 pt-4 border-t border-neutral-100 flex items-center justify-between text-[11px] text-neutral-400">
+        <span>Default PIN: <strong class="text-neutral-700 font-mono">1234</strong></span>
+        <a href="./index.html" class="hover:text-neutral-900 font-medium">← Kembali ke Web</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN ADMIN ================= -->
+  <div id="admin-app" class="hidden">
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white border-b border-neutral-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div>
+          <h1 class="font-bold text-base text-neutral-900 flex items-center gap-2">
+            <span>Dapur Laras Hampers</span>
+            <span class="bg-neutral-900 text-white text-[10px] font-mono px-2 py-0.5 rounded uppercase font-semibold">Admin</span>
+          </h1>
+          <p class="text-[11px] text-neutral-500">Panel Kelola Pre-Order & Stok Kue</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="./index.html" target="_blank" class="text-xs font-semibold px-3 py-1.5 rounded-xl border border-neutral-200 hover:border-neutral-900 text-neutral-700 transition">
+            Lihat Web ↗
+          </a>
+          <button onclick="handleLogout()" class="text-xs font-semibold px-3 py-1.5 text-neutral-400 hover:text-red-600 transition">
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- ================= KARTU 1: NOMOR WHATSAPP ================= -->
+      <section class="bg-white p-5 rounded-2xl border border-neutral-200 shadow-sm">
+        <h3 class="font-bold text-sm text-neutral-900 mb-1 flex items-center gap-2">
+          <span>📱 Nomor WhatsApp Admin / Order</span>
+        </h3>
+        <p class="text-xs text-neutral-500 mb-4">Ganti nomor WhatsApp ini jika ingin mengalihkan semua tombol chat & order di website ke nomor lain.</p>
+        
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <span class="absolute left-3.5 top-2.5 text-neutral-400 font-mono text-xs">+</span>
+            <input id="wa-number" type="text" placeholder="6281234567890" 
+              class="w-full pl-7 pr-3 py-2 rounded-xl border border-neutral-200 text-xs font-mono outline-none focus:border-neutral-900" />
+          </div>
+          <button onclick="saveWaNumber()" class="bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-semibold px-5 py-2 rounded-xl transition">
+            Simpan Nomor WA
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= KARTU 2: KELOLA ITEM / LAYANAN ================= -->
+      <section class="bg-white p-5 rounded-2xl border border-neutral-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-neutral-100">
+          <div>
+            <h3 class="font-bold text-sm text-neutral-900">📦 Daftar Produk Kue / Hampers</h3>
+            <p class="text-xs text-neutral-500 mt-0.5">Klik tombol status untuk mengubah ketersediaan secara instan.</p>
+          </div>
+          <button onclick="openAddModal()" class="inline-flex items-center gap-1.5 bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-semibold px-4 py-2 rounded-xl transition self-start sm:self-auto">
+            <span>+ Tambah Baru</span>
+          </button>
+        </div>
+
+        <!-- List Items -->
+        <div id="items-list" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-400">
+          <button onclick="resetDefaults()" class="hover:text-neutral-900 transition underline">
+            Reset ke Data Awal
+          </button>
+          <span id="items-count">0 item terdaftar</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= MODAL TAMBAH / EDIT ================= -->
+  <div id="item-modal" class="fixed inset-0 z-50 bg-neutral-950/40 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-6 max-w-md w-full border border-neutral-200 shadow-2xl">
+      <div class="flex items-center justify-between mb-4 pb-3 border-b border-neutral-100">
+        <h3 id="modal-title" class="font-bold text-sm text-neutral-900">Tambah Item</h3>
+        <button onclick="closeModal()" class="text-neutral-400 hover:text-neutral-900 text-sm">✕</button>
+      </div>
+
+      <form onsubmit="saveItem(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="item-id" />
+        <div>
+          <label class="block font-semibold text-neutral-700 mb-1">Nama Item / Layanan *</label>
+          <input id="item-name" required type="text" placeholder="Contoh: Menu / Layanan Baru" 
+            class="w-full px-3 py-2 rounded-xl border border-neutral-200 outline-none focus:border-neutral-900" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-neutral-700 mb-1">Kategori / Tipe</label>
+            <input id="item-category" type="text" placeholder="Contoh: Reguler / Favorit" 
+              class="w-full px-3 py-2 rounded-xl border border-neutral-200 outline-none focus:border-neutral-900" />
+          </div>
+          <div>
+            <label class="block font-semibold text-neutral-700 mb-1">Harga (Rp) *</label>
+            <input id="item-price" required type="number" min="0" step="500" placeholder="25000" 
+              class="w-full px-3 py-2 rounded-xl border border-neutral-200 outline-none focus:border-neutral-900" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-neutral-700 mb-1">Status Ketersediaan</label>
+          <select id="item-active" class="w-full px-3 py-2 rounded-xl border border-neutral-200 outline-none focus:border-neutral-900 bg-white">
+            <option value="true">✅ Open PO</option>
+            <option value="false">❌ Full Booked</option>
+          </select>
+        </div>
+
+        <div class="pt-3 border-t border-neutral-100 flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-3 py-2 rounded-xl border border-neutral-200 text-neutral-600 hover:bg-neutral-50">
+            Batal
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white font-semibold">
+            Simpan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-8 z-[60] bg-neutral-900 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
+
+  <script>
+    const DEFAULT_PIN = "1234";
+    const KEY_DATA = "hampers_products_data";
+    const KEY_WA = "hampers_wa_number";
+    const DEFAULT_WA = "6281234567890";
+    const DEFAULT_ITEMS = [
+      {
+            "id": "1",
+            "name": "Hampers Lebaran \"Berkah\"",
+            "category": "Hampers",
+            "price": 385000,
+            "active": true
+      },
+      {
+            "id": "2",
+            "name": "Hampers Kayu \"Silaturahmi\"",
+            "category": "Hampers",
+            "price": 275000,
+            "active": true
+      },
+      {
+            "id": "3",
+            "name": "Parcel Mini \"Kirim Rindu\"",
+            "category": "Hampers",
+            "price": 165000,
+            "active": true
+      },
+      {
+            "id": "4",
+            "name": "Nastar Wijsman Butter 500gr",
+            "category": "Kue Kering",
+            "price": 125000,
+            "active": true
+      },
+      {
+            "id": "5",
+            "name": "Kastengel Keju Edam 500gr",
+            "category": "Kue Kering",
+            "price": 135000,
+            "active": true
+      },
+      {
+            "id": "6",
+            "name": "Fudgy Brownies Shiny Crust",
+            "category": "Kue Basah",
+            "price": 85000,
+            "active": true
+      }
+];
+
+    let items = [];
+
+    const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n || 0).replace(/\u00A0/g, ' ');
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      setTimeout(() => t.classList.add('opacity-0', 'translate-y-2'), 2000);
+    }
+
+    function checkAuth() {
+      if (sessionStorage.getItem('admin_logged') === 'true') {
+        document.getElementById('auth-lock').classList.add('hidden');
+        document.getElementById('admin-app').classList.remove('hidden');
+        loadAll();
+      } else {
+        document.getElementById('auth-lock').classList.remove('hidden');
+        document.getElementById('admin-app').classList.add('hidden');
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const val = document.getElementById('pin-input').value.trim();
+      if (val === DEFAULT_PIN) {
+        sessionStorage.setItem('admin_logged', 'true');
+        checkAuth();
+      } else {
+        document.getElementById('pin-error').classList.remove('hidden');
+        document.getElementById('pin-input').value = '';
+      }
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem('admin_logged');
+      checkAuth();
+    }
+
+    function loadAll() {
+      // WA
+      const wa = localStorage.getItem(KEY_WA) || DEFAULT_WA;
+      document.getElementById('wa-number').value = wa;
+
+      // Items
+      const local = localStorage.getItem(KEY_DATA);
+      if (local) {
+        try { items = JSON.parse(local); } catch(e) { items = [...DEFAULT_ITEMS]; }
+      } else {
+        items = [...DEFAULT_ITEMS];
+        saveItems();
+      }
+      render();
+    }
+
+    function saveWaNumber() {
+      const val = document.getElementById('wa-number').value.replace(/[^0-9]/g, '');
+      if (val.length < 8) { toast('Nomor WA tidak valid'); return; }
+      localStorage.setItem(KEY_WA, val);
+      window.dispatchEvent(new Event('storage'));
+      toast('Nomor WhatsApp berhasil disimpan!');
+    }
+
+    function saveItems() {
+      localStorage.setItem(KEY_DATA, JSON.stringify(items));
+      window.dispatchEvent(new Event('storage'));
+      render();
+    }
+
+    function render() {
+      const wrap = document.getElementById('items-list');
+      document.getElementById('items-count').textContent = `${items.length} item terdaftar`;
+
+      wrap.innerHTML = items.map((it, idx) => `
+        <div class="flex items-center justify-between p-3.5 rounded-xl border ${it.active !== false ? 'border-neutral-200 bg-white' : 'border-neutral-200/60 bg-neutral-100/50 opacity-70'} gap-3 transition">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-xs ${it.active !== false ? 'text-neutral-900' : 'text-neutral-500 line-through'} truncate">${it.name}</span>
+              ${it.category ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-600 shrink-0">${it.category}</span>` : ''}
+            </div>
+            <p class="text-xs font-semibold text-neutral-800 mt-0.5 font-mono">${rupiah(it.price)} /box</p>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <!-- 1-Click Toggle -->
+            <button onclick="toggleActive(${idx})" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border transition ${it.active !== false ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' : 'bg-rose-50 text-rose-600 border-rose-200 hover:bg-rose-100'}">
+              ${it.active !== false ? '✅ Open PO' : '❌ Full Booked'}
+            </button>
+
+            <!-- Edit -->
+            <button onclick="openEditModal(${idx})" class="p-1.5 text-neutral-400 hover:text-neutral-900 rounded-lg transition" title="Edit">
+              ✏️
+            </button>
+
+            <!-- Delete -->
+            <button onclick="deleteItem(${idx})" class="p-1.5 text-neutral-400 hover:text-rose-600 rounded-lg transition" title="Hapus">
+              🗑️
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleActive(idx) {
+      items[idx].active = items[idx].active === false ? true : false;
+      saveItems();
+      toast(items[idx].active ? 'Item diaktifkan' : 'Item dinonaktifkan');
+    }
+
+    function openAddModal() {
+      document.getElementById('modal-title').textContent = 'Tambah Item Baru';
+      document.getElementById('item-id').value = '';
+      document.getElementById('item-name').value = '';
+      document.getElementById('item-category').value = '';
+      document.getElementById('item-price').value = '';
+      document.getElementById('item-active').value = 'true';
+      document.getElementById('item-modal').classList.remove('hidden');
+    }
+
+    function openEditModal(idx) {
+      const it = items[idx];
+      document.getElementById('modal-title').textContent = 'Edit Item';
+      document.getElementById('item-id').value = idx;
+      document.getElementById('item-name').value = it.name;
+      document.getElementById('item-category').value = it.category || '';
+      document.getElementById('item-price').value = it.price;
+      document.getElementById('item-active').value = String(it.active !== false);
+      document.getElementById('item-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('item-modal').classList.add('hidden');
+    }
+
+    function saveItem(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('item-id').value;
+      const data = {
+        name: document.getElementById('item-name').value.trim(),
+        category: document.getElementById('item-category').value.trim(),
+        price: Number(document.getElementById('item-price').value) || 0,
+        active: document.getElementById('item-active').value === 'true'
+      };
+
+      if (idVal !== '') {
+        const idx = Number(idVal);
+        items[idx] = { ...items[idx], ...data };
+        toast('Perubahan disimpan');
+      } else {
+        items.push({ ...data, id: String(Date.now()) });
+        toast('Item baru ditambahkan');
+      }
+
+      saveItems();
+      closeModal();
+    }
+
+    function deleteItem(idx) {
+      if (confirm(`Hapus "${items[idx].name}"?`)) {
+        items.splice(idx, 1);
+        saveItems();
+        toast('Item dihapus');
+      }
+    }
+
+    function resetDefaults() {
+      if (confirm('Kembalikan ke daftar item bawaan?')) {
+        items = [...DEFAULT_ITEMS];
+        saveItems();
+        toast('Data berhasil di-reset');
+      }
+    }
+
+    checkAuth();
+  </script>
+</body>
+</html>

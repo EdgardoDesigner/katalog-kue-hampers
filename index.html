@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dapur Laras — Hampers, Artisan Bakery &amp; Kue Homemade</title>
+  <meta name="description" content="Kue kering, hampers Lebaran, kue basah & oleh-oleh homemade. Open Pre-Order — pesan via WhatsApp." />
+  <meta property="og:title" content="Dapur Laras — Hampers & Artisan Bakery" />
+  <meta property="og:description" content="Nastar, kastengel, putri salju & hampers cantik. Homemade, butter premium. Pesan via WhatsApp." />
+  <meta property="og:image" content="./img/hero.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171717' stroke-width='2'><path d='M12 2a5 5 0 0 1 5 5v1h1a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a3 3 0 0 1 3-3h1V7a5 5 0 0 1 5-5z'/></svg>" />
+  <!-- Tailwind CSS (Offline-First Local + CDN Fallback) -->
+  <script src="./tailwind.js"></script>
+  <script>
+    if (!window.tailwind) {
+      document.write('<script src="https://cdn.tailwindcss.com"><\/script>');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            wa: { DEFAULT: '#442718', hover: '#262626' },
+            warm: { 50: '#FAF8F5', 100: '#F5F2EB', 200: '#EBE5D8', 300: '#D9D0BE' },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .marquee { animation: marquee 28s linear infinite; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .fade-up { animation: fadeUp .45s ease both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .chev { transform: rotate(45deg); }
+  </style>
+</head>
+<body class="bg-white text-neutral-900 font-sans antialiased selection:bg-[#442718] selection:text-white">
+
+  <!-- ================= TOP TICKER ================= -->
+  <div class="bg-[#442718] text-white text-[11px] sm:text-xs font-medium uppercase tracking-widest overflow-hidden whitespace-nowrap py-2.5">
+    <div class="marquee inline-block">
+      <span class="mx-6">OPEN PRE-ORDER HAMPERS</span><span class="mx-6 text-neutral-400">•</span>
+      <span class="mx-6">BUTTER PREMIUM &amp; TANPA PENGAWET</span><span class="mx-6 text-neutral-400">•</span>
+      <span class="mx-6">GRATIS KARTU UCAPAN CUSTOM</span><span class="mx-6 text-neutral-400">•</span>
+      <span class="mx-6">PENGIRIMAN INSTAN &amp; LUAR KOTA</span><span class="mx-6 text-neutral-400">•</span>
+      <span class="mx-6">SLOT BATCH TERBATAS</span><span class="mx-6 text-neutral-400">•</span>
+      <span class="mx-6">OPEN PRE-ORDER HAMPERS</span><span class="mx-6 text-neutral-400">•</span>
+      <span class="mx-6">BUTTER PREMIUM &amp; TANPA PENGAWET</span><span class="mx-6 text-neutral-400">•</span>
+      <span class="mx-6">GRATIS KARTU UCAPAN CUSTOM</span><span class="mx-6 text-neutral-400">•</span>
+      <span class="mx-6">PENGIRIMAN INSTAN &amp; LUAR KOTA</span><span class="mx-6 text-neutral-400">•</span>
+      <span class="mx-6">SLOT BATCH TERBATAS</span>
+    </div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-neutral-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-[#442718] text-white flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </span>
+        <span class="leading-none">
+          <span class="block font-serif text-xl font-semibold tracking-tight">Dapur Laras</span>
+          <span class="block text-[10px] uppercase tracking-[0.25em] text-neutral-400 mt-0.5">Artisan Hampers</span>
+        </span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-500">
+        <a href="#katalog" class="hover:text-neutral-900 transition">Katalog</a>
+        <a href="#info" class="hover:text-neutral-900 transition">Info Pemesanan</a>
+        <a href="#testimoni" class="hover:text-neutral-900 transition">Testimoni</a>
+        <a href="#faq" class="hover:text-neutral-900 transition">FAQ</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button data-open-cart aria-label="Buka keranjang" class="relative w-10 h-10 rounded-full border border-neutral-200 hover:border-[#442718] flex items-center justify-center transition">
+          <svg class="w-4 h-4 text-neutral-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart-count absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-[#442718] text-white text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <a href="#" target="_blank" rel="noopener" data-wa-admin
+           class="hidden sm:inline-flex items-center gap-2 bg-[#442718] hover:bg-[#583320] text-white text-xs font-semibold px-4 py-2.5 rounded-full transition">
+          <span>Chat Admin</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-16 grid md:grid-cols-2 gap-8 md:gap-14 items-center">
+    <div class="fade-up">
+      <div class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-widest uppercase bg-neutral-100 text-neutral-700 px-3 py-1 rounded-full">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#442718] animate-pulse"></span>
+        <span id="po-label">Pre-Order Lebaran &amp; Seasonal</span>
+      </div>
+      <h1 class="mt-4 font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-neutral-900 leading-[1.1]">
+        Kue homemade istimewa untuk <em class="italic font-serif">momen berharga</em>.
+      </h1>
+      <p class="mt-5 text-neutral-500 text-base leading-relaxed max-w-lg">
+        Dibuat handmade secara teliti dengan butter premium dan tanpa bahan pengawet. Tersedia aneka kue kering klasik, kue basah, dan hampers eksklusif.
+      </p>
+
+      <!-- Countdown PO -->
+      <div class="mt-8 p-5 rounded-2xl border border-neutral-200 bg-neutral-50/60 max-w-md">
+        <div class="flex items-center justify-between mb-3">
+          <p class="text-xs uppercase tracking-wider font-semibold text-neutral-500">Batas Pre-Order</p>
+          <span class="text-xs text-neutral-400" id="po-date">Batch Berjalan</span>
+        </div>
+        <div id="countdown" class="grid grid-cols-4 gap-2 text-center"></div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#katalog" class="inline-flex items-center gap-2 bg-[#442718] hover:bg-[#583320] text-white text-sm font-semibold px-6 py-3.5 rounded-full transition">
+          <span>Lihat Katalog</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a href="#" data-wa-custom target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-neutral-300 hover:border-[#442718] bg-white text-neutral-800 text-sm font-semibold px-6 py-3.5 rounded-full transition">
+          <span>Konsultasi Custom</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="relative fade-up order-first md:order-last mb-6 md:mb-0" style="animation-delay:.1s">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="rounded-3xl overflow-hidden aspect-[4/5] bg-neutral-100 shadow-sm">
+          <img src="./img/hero.jpg" alt="Kue kering homemade" class="w-full h-full object-cover" />
+        </div>
+        <div class="rounded-3xl overflow-hidden aspect-[4/5] bg-neutral-100 shadow-sm translate-y-6">
+          <img src="./img/item-1.jpg" alt="Hampers istimewa" class="w-full h-full object-cover" />
+        </div>
+      </div>
+      <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-white rounded-full shadow-lg border border-neutral-100 px-6 py-3 flex items-center gap-6 text-xs whitespace-nowrap">
+        <span><b class="font-serif text-base text-neutral-900">2.500+</b> paket terkirim</span>
+        <span class="w-px h-4 bg-neutral-200"></span>
+        <span class="flex items-center gap-1.5 font-medium text-neutral-700">
+          <svg class="w-3.5 h-3.5 text-neutral-900" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <b>4.9 / 5.0</b> rating
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRUST BADGES ================= -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 border-y border-neutral-100">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="flex items-start gap-3">
+        <span class="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-neutral-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v18m-9-9h18"/></svg>
+        </span>
+        <div>
+          <h4 class="font-semibold text-sm">Butter Premium</h4>
+          <p class="text-xs text-neutral-500 mt-0.5">Wijsman &amp; premium dairy tanpa margarin trans fat</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-neutral-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-7 17.07V22l3.5-1.5L12 22l3.5-1.5L19 22v-2.93A10 10 0 0 0 12 2z"/></svg>
+        </span>
+        <div>
+          <h4 class="font-semibold text-sm">Tanpa Pengawet</h4>
+          <p class="text-xs text-neutral-500 mt-0.5">Selalu dipanggang fresh sesuai jadwal batch PO</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-neutral-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        </span>
+        <div>
+          <h4 class="font-semibold text-sm">Kemasan Rapi &amp; Estetik</h4>
+          <p class="text-xs text-neutral-500 mt-0.5">Box keras, pita satin, dan kartu ucapan elegan</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-neutral-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </span>
+        <div>
+          <h4 class="font-semibold text-sm">100% Halal</h4>
+          <p class="text-xs text-neutral-500 mt-0.5">Dapur bersih, bahan tersertifikasi, dan higienis</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KATALOG ================= -->
+  <section id="katalog" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 scroll-mt-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <p class="text-[11px] font-bold tracking-[0.25em] uppercase text-neutral-400">Pilihan Menu</p>
+        <h2 class="mt-1 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-neutral-900">Katalog Produk &amp; Hampers</h2>
+      </div>
+      <p id="result-count" class="text-xs font-medium text-neutral-500"></p>
+    </div>
+
+    <!-- Filters -->
+    <div id="filters" class="mt-8 flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-2"></div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+
+    <div id="empty" class="hidden text-center py-20">
+      <svg class="w-12 h-12 mx-auto text-neutral-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>
+      <p class="mt-3 font-medium text-neutral-700">Belum ada produk di kategori ini</p>
+      <a href="#" data-wa-admin target="_blank" class="mt-2 inline-block text-xs font-semibold text-neutral-900 underline">Chat admin untuk request menu</a>
+    </div>
+  </section>
+
+  <!-- ================= INFO ORDER ================= -->
+  <section id="info" class="bg-[#442718] text-white py-20 scroll-mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <p class="text-[11px] font-bold tracking-[0.25em] uppercase text-neutral-400">Panduan</p>
+        <h2 class="mt-1 font-serif text-3xl sm:text-4xl font-normal tracking-tight">Cara Pemesanan &amp; Pengiriman</h2>
+        <p class="mt-3 text-neutral-400 text-sm">Alur pemesanan jelas dan transparan dari awal hingga paket tiba di tujuan.</p>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-neutral-800/60 border border-neutral-700/60">
+          <div class="w-10 h-10 rounded-xl bg-neutral-700/50 flex items-center justify-center text-white font-serif font-bold text-sm">01</div>
+          <h3 class="mt-4 font-semibold text-base">Pilih Varian</h3>
+          <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Pilih toples kue atau box hampers yang diinginkan, tambahkan ke keranjang belanja.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-neutral-800/60 border border-neutral-700/60">
+          <div class="w-10 h-10 rounded-xl bg-neutral-700/50 flex items-center justify-center text-white font-serif font-bold text-sm">02</div>
+          <h3 class="mt-4 font-semibold text-base">Isi Data &amp; Tanggal</h3>
+          <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Tuliskan nama penerima, alamat pengiriman, dan pesan kartu ucapan jika hampers diberikan sebagai hadiah.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-neutral-800/60 border border-neutral-700/60">
+          <div class="w-10 h-10 rounded-xl bg-neutral-700/50 flex items-center justify-center text-white font-serif font-bold text-sm">03</div>
+          <h3 class="mt-4 font-semibold text-base">Checkout WhatsApp</h3>
+          <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Sistem menyusun draft pesan otomatis untuk konfirmasi invoice dan nomor rekening bersama admin.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-neutral-800/60 border border-neutral-700/60">
+          <div class="w-10 h-10 rounded-xl bg-neutral-700/50 flex items-center justify-center text-white font-serif font-bold text-sm">04</div>
+          <h3 class="mt-4 font-semibold text-base">Panggang &amp; Kirim</h3>
+          <p class="mt-2 text-xs text-neutral-400 leading-relaxed">Kue dipanggang fresh menjelang tanggal kirim, dikemas aman, lalu dikirim via kurir instan atau ekspedisi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONI ================= -->
+  <section id="testimoni" class="max-w-6xl mx-auto px-4 sm:px-6 py-20 scroll-mt-16">
+    <div class="text-center max-w-xl mx-auto">
+      <p class="text-[11px] font-bold tracking-[0.25em] uppercase text-neutral-400">Ulasan</p>
+      <h2 class="mt-1 font-serif text-3xl sm:text-4xl font-normal tracking-tight text-neutral-900">Kata Pelanggan</h2>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl border border-neutral-200 bg-white shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex text-neutral-900 mb-3 gap-0.5">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="font-serif italic text-neutral-800 leading-snug">"Nastarnya lumer banget di mulut, butternya sangat wangi dan selai nanasnya alami tidak keasaman. Tahun ini pesan lagi."</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-neutral-100">
+          <p class="text-xs font-semibold text-neutral-900">Ibu Ratna</p>
+          <p class="text-[11px] text-neutral-400">Pelanggan Hampers Lebaran</p>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl border border-neutral-200 bg-white shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex text-neutral-900 mb-3 gap-0.5">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="font-serif italic text-neutral-800 leading-snug">"Pesan 20 paket hampers korporat untuk relasi kantor. Packaging sangat rapi, kartu ucapan diprint bersih dan elegan."</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-neutral-100">
+          <p class="text-xs font-semibold text-neutral-900">Dini Pratama</p>
+          <p class="text-[11px] text-neutral-400">Corporate Secretary, Jakarta</p>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-2xl border border-neutral-200 bg-white shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex text-neutral-900 mb-3 gap-0.5">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <p class="font-serif italic text-neutral-800 leading-snug">"Pengiriman ke luar kota pakai bubble tebal dan sampai tanpa ada toples retak atau kue hancur. Kastengelnya gurih maksimal."</p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-neutral-100">
+          <p class="text-xs font-semibold text-neutral-900">Fajar Nugraha</p>
+          <p class="text-[11px] text-neutral-400">Surabaya</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 pb-20 scroll-mt-16">
+    <div class="text-center mb-8">
+      <h2 class="font-serif text-3xl font-normal tracking-tight text-neutral-900">Pertanyaan yang Sering Diajukan</h2>
+    </div>
+    <div class="divide-y divide-neutral-200 border-y border-neutral-200">
+      <details class="group py-5">
+        <summary class="flex justify-between items-center gap-4 cursor-pointer font-medium text-sm text-neutral-900">
+          Berapa lama masa simpan kue kering dan kue basah?
+          <span class="chev text-lg text-neutral-400 transition">+</span>
+        </summary>
+        <p class="mt-3 text-xs text-neutral-500 leading-relaxed">Kue kering tahan hingga 2 bulan dalam toples tertutup rapat dan terhindar dari sinar matahari langsung. Untuk kue basah kami sarankan dikonsumsi dalam 2-3 hari atau disimpan di kulkas.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center gap-4 cursor-pointer font-medium text-sm text-neutral-900">
+          Apakah melayani pengiriman langsung ke alamat penerima?
+          <span class="chev text-lg text-neutral-400 transition">+</span>
+        </summary>
+        <p class="mt-3 text-xs text-neutral-500 leading-relaxed">Ya, Anda dapat mencantumkan alamat penerima pada formulir checkout beserta pesan kartu ucapan. Kami tidak menyertakan invoice harga di dalam kotak paket hampers.</p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex justify-between items-center gap-4 cursor-pointer font-medium text-sm text-neutral-900">
+          Bagaimana ketentuan pemesanan hampers custom corporate?
+          <span class="chev text-lg text-neutral-400 transition">+</span>
+        </summary>
+        <p class="mt-3 text-xs text-neutral-500 leading-relaxed">Untuk pesanan institusi / korporat minimal 10 paket, kami menyediakan kustomisasi sleeve box, kartu ucapan logo perusahaan, serta penyesuaian kombinasi toples kue sesuai anggaran.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-neutral-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 flex flex-col sm:flex-row gap-8 sm:items-center sm:justify-between">
+      <div>
+        <span class="font-serif text-2xl font-normal text-neutral-900">Dapur Laras</span>
+        <p class="text-xs text-neutral-500 mt-1">Artisan bakery, kue kering &amp; seasonal gift boxes — <span data-city>Bandung</span>.</p>
+        <p class="text-[11px] text-neutral-400 mt-1">Layanan pesanan: <span data-hours>Setiap hari 08.00–20.00 WIB</span></p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a id="link-maps" href="#" target="_blank" rel="noopener" class="px-4 py-2 rounded-full border border-neutral-200 hover:border-[#442718] text-xs font-medium text-neutral-700 transition">Lokasi Dapur</a>
+        <a href="#" data-wa-admin target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-[#442718] hover:bg-[#583320] text-white text-xs font-semibold transition">WhatsApp Admin</a>
+      </div>
+    </div>
+    <div class="border-t border-neutral-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row gap-2 justify-between text-xs text-neutral-400">
+        <p>&copy; <span id="year"></span> Dapur Laras. Hak cipta dilindungi.</p>
+        <p class="font-medium text-neutral-600">Ultra-Minimalist Demo by Vibe Coder</p>
+      </div>
+    </div>
+  
+      <!-- Admin Link Pill -->
+      <div class="mt-4 pt-3 flex justify-center">
+        <a href="./admin.html" class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-neutral-600 hover:text-neutral-900 bg-neutral-100 hover:bg-neutral-200 border border-neutral-200 px-3.5 py-1 rounded-full transition shadow-sm">
+          <span>⚙️ Kelola Produk Kue / Hampers (Panel Admin)</span>
+        </a>
+      </div>
+    </footer>
+
+  <!-- ================= FLOATING CART BUTTON ================= -->
+  <button data-open-cart aria-label="Buka keranjang"
+          class="fixed bottom-6 right-6 z-40 flex items-center gap-3 bg-[#442718] hover:bg-[#583320] text-white pl-4 pr-5 h-13 py-3 rounded-full shadow-xl transition">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <span class="text-xs font-semibold uppercase tracking-wider">Pesanan</span>
+    <span class="cart-count min-w-5 h-5 px-1.5 rounded-full bg-white text-neutral-900 text-[11px] font-bold flex items-center justify-center">0</span>
+  </button>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div id="cart" class="fixed inset-0 z-50 hidden">
+    <div data-close-cart class="absolute inset-0 bg-neutral-950/40 backdrop-blur-sm"></div>
+    <aside id="cart-panel" class="absolute right-0 top-0 h-full w-full max-w-md bg-white flex flex-col translate-x-full transition-transform duration-300">
+      <div class="flex items-center justify-between px-6 h-16 border-b border-neutral-100">
+        <h3 class="font-serif font-semibold text-lg text-neutral-900">Daftar Pesanan</h3>
+        <button data-close-cart class="w-8 h-8 rounded-full hover:bg-neutral-100 flex items-center justify-center text-neutral-500" aria-label="Tutup">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto">
+        <div id="cart-items" class="px-6 py-4 space-y-3"></div>
+        <div id="cart-form" class="px-6 pb-6 space-y-3 border-t border-neutral-100 pt-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-400">Data Pemesan</p>
+          <input id="buyer-name" type="text" placeholder="Nama pemesan *" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-xs outline-none focus:border-[#442718]" />
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <span class="text-[10px] text-neutral-400 uppercase font-semibold">Tgl Kirim</span>
+              <input id="buyer-date" type="date" class="mt-1 w-full px-3 py-2 rounded-xl border border-neutral-200 text-xs outline-none focus:border-[#442718]" />
+            </div>
+            <div>
+              <span class="text-[10px] text-neutral-400 uppercase font-semibold">Pengiriman</span>
+              <select id="buyer-ship" class="mt-1 w-full px-3 py-2 rounded-xl border border-neutral-200 text-xs outline-none focus:border-[#442718]">
+                <option>Kurir Instan (Dalam Kota)</option>
+                <option>Ambil Sendiri ke Dapur</option>
+                <option>Ekspedisi Luar Kota</option>
+              </select>
+            </div>
+          </div>
+          <textarea id="buyer-address" rows="2" placeholder="Alamat lengkap tujuan pengiriman" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-xs outline-none focus:border-[#442718] resize-none"></textarea>
+          <textarea id="buyer-card" rows="2" placeholder="Teks kartu ucapan (opsional, untuk hampers)" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-xs outline-none focus:border-[#442718] resize-none"></textarea>
+          <input id="buyer-note" type="text" placeholder="Catatan khusus (opsional)" class="w-full px-4 py-2.5 rounded-xl border border-neutral-200 text-xs outline-none focus:border-[#442718]" />
+        </div>
+      </div>
+      <div class="border-t border-neutral-100 p-6 space-y-3 bg-neutral-50/50">
+        <div class="flex justify-between items-center">
+          <span class="text-xs text-neutral-500">Estimasi Total</span>
+          <span id="cart-total" class="font-serif text-2xl font-semibold text-neutral-900">Rp 0</span>
+        </div>
+        <button id="checkout" class="w-full inline-flex items-center justify-center gap-2 bg-[#442718] hover:bg-[#583320] text-white text-xs font-semibold py-3.5 rounded-xl transition disabled:opacity-40 disabled:cursor-not-allowed">
+          <span>Kirim Pesanan ke WhatsApp</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= TOAST ================= -->
+  <div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-20 z-[60] bg-[#442718] text-white text-xs font-medium px-5 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2"></div>
+
+  <script>
+    const STORE = {
+      name: 'Dapur Laras',
+      wa: '6281234567890',
+      maps: 'https://maps.google.com/?q=Bandung',
+      city: 'Bandung',
+      hours: 'Setiap hari 08.00–20.00 WIB',
+      poLabel: 'Pre-Order Lebaran & Seasonal',
+      poDeadline: '2027-03-15T23:59:00+07:00',
+    };
+
+    const CATEGORIES = [
+      { key: 'semua',   label: 'Semua Menu' },
+      { key: 'hampers', label: 'Hampers Box' },
+      { key: 'kering',  label: 'Kue Kering' },
+      { key: 'basah',   label: 'Kue Basah' },
+      { key: 'oleh',    label: 'Oleh-Oleh' },
+    ];
+
+    const PRODUCTS = [
+      { id: 1, name: 'Hampers Lebaran "Berkah"', category: 'hampers', tag: 'Favorit',
+        desc: 'Box hampers + 3 toples kue kering pilihan, pita satin & kartu ucapan.',
+        img: './img/item-1.jpg',
+        variants: [{ label: 'Isi 3 toples', price: 385000 }, { label: 'Isi 5 toples', price: 595000 }] },
+      { id: 2, name: 'Hampers Kayu "Silaturahmi"', category: 'hampers', tag: 'Premium',
+        desc: 'Peti kayu pinus berisi toples kue kering 250gr + kurma & teh artisan.',
+        img: './img/item-2.jpg',
+        variants: [{ label: 'Isi 4 toples', price: 275000 }, { label: 'Isi 6 toples', price: 395000 }] },
+      { id: 3, name: 'Parcel Mini "Kirim Rindu"', category: 'hampers', tag: '',
+        desc: '2 toples 250gr dalam box mika bersih dengan pita minimalis.',
+        img: './img/item-3.jpg',
+        variants: [{ label: 'Standar', price: 165000 }, { label: 'Premium', price: 215000 }] },
+      { id: 4, name: 'Nastar Premium Wisman', category: 'kering', tag: 'Best Seller',
+        desc: 'Lumer di mulut, full butter Wisman dengan selai nanas segar homemade.',
+        img: './img/item-4.jpg',
+        variants: [{ label: 'Toples 250gr', price: 85000 }, { label: 'Toples 500gr', price: 155000 }] },
+      { id: 5, name: 'Kastengel Keju Edam', category: 'kering', tag: 'Best Seller',
+        desc: 'Renyah dan gurih, menggunakan keju Edam tua dan taburan cheddar renyah.',
+        img: './img/item-5.jpg',
+        variants: [{ label: 'Toples 250gr', price: 90000 }, { label: 'Toples 500gr', price: 165000 }] },
+      { id: 6, name: 'Putri Salju Mede', category: 'kering', tag: '',
+        desc: 'Kue lembut bertabur gula dingin dengan isian cincangan kacang mede panggang.',
+        img: './img/item-6.jpg',
+        variants: [{ label: 'Toples 250gr', price: 75000 }, { label: 'Toples 500gr', price: 135000 }] },
+      { id: 7, name: 'Lidah Kucing Red Velvet', category: 'kering', tag: 'Baru',
+        desc: 'Tipis dan renyah dengan aroma red velvet dan cream cheese gurih.',
+        img: './img/item-7.jpg',
+        variants: [{ label: 'Toples 250gr', price: 70000 }, { label: 'Toples 500gr', price: 125000 }] },
+      { id: 8, name: 'Choco Chip Cookies', category: 'kering', tag: '',
+        desc: 'Crunchy cookies dengan dark chocolate chip Belgia dan butter gurih.',
+        img: './img/item-8.jpg',
+        variants: [{ label: 'Toples 250gr', price: 65000 }, { label: 'Toples 500gr', price: 115000 }] },
+      { id: 9, name: 'Sagu Keju Klasik', category: 'kering', tag: '',
+        desc: 'Kue sagu lumer resep pusaka dengan aroma keju sangrai harum.',
+        img: './img/item-9.jpg',
+        variants: [{ label: 'Toples 250gr', price: 65000 }, { label: 'Toples 500gr', price: 115000 }] },
+      { id: 10, name: 'Brownies Fudgy Panggang', category: 'basah', tag: 'Favorit',
+        desc: 'Fudgy dengan shiny crust renyah, menggunakan cokelat couverture murni.',
+        img: './img/item-10.jpg',
+        variants: [{ label: 'Loyang 20×20', price: 95000 }, { label: 'Box potong 16', price: 120000 }] },
+      { id: 11, name: 'Bolu Pandan Lapis', category: 'basah', tag: '',
+        desc: 'Bolu chiffon pandan suji lembut dengan selai srikaya homemade.',
+        img: './img/item-11.jpg',
+        variants: [{ label: 'Setengah Loyang', price: 60000 }, { label: 'Loyang Utuh', price: 110000 }] },
+      { id: 12, name: 'Lapis Legit Spekuk', category: 'basah', tag: 'Premium',
+        desc: '18 lapis kuning telur melimpah dan rempah spekuk wangi.',
+        img: './img/item-12.jpg',
+        variants: [{ label: 'Box 10×10', price: 175000 }, { label: 'Box 20×20', price: 340000 }] },
+      { id: 13, name: 'Bolen Pisang Keju', category: 'oleh', tag: 'Khas Bandung',
+        desc: 'Kulit pastry berlapis renyah dengan isian pisang raja manis & keju.',
+        img: './img/item-13.jpg',
+        variants: [{ label: 'Box isi 10', price: 65000 }, { label: 'Box isi 20', price: 120000 }] },
+      { id: 14, name: 'Bagelen Butter Crispy', category: 'oleh', tag: '',
+        desc: 'Roti kering manis renyah olesan butter harum tahan lama.',
+        img: './img/item-14.jpg',
+        variants: [{ label: 'Toples 250gr', price: 45000 }, { label: 'Toples 500gr', price: 80000 }] },
+      { id: 15, name: 'Pia Kacang Hijau Kupas', category: 'oleh', tag: '',
+        desc: 'Kulit pia lembut berlipat dengan isian kacang hijau kupas manis pas.',
+        img: './img/item-15.jpg',
+        variants: [{ label: 'Box isi 10', price: 55000 }, { label: 'Box isi 20', price: 100000 }] },
+    ];
+
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+    const rupiah = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n).replace(/\u00A0/g, ' ');
+    const waLink = (text) => `https://wa.me/${STORE.wa}?text=${encodeURIComponent(text)}`;
+    const byId = (id) => PRODUCTS.find(p => p.id === id);
+    const catLabel = (key) => (CATEGORIES.find(c => c.key === key) || {}).label || key;
+
+    // Static text
+    $$('[data-wa-admin]').forEach(a => a.href = waLink(`Halo ${STORE.name}, saya ingin konsultasi pemesanan kue & hampers.`));
+    $$('[data-wa-custom]').forEach(a => a.href = waLink(`Halo ${STORE.name}, saya ingin informasi custom hampers untuk perusahaan/acara.`));
+    $$('[data-city]').forEach(el => el.textContent = STORE.city);
+    $$('[data-hours]').forEach(el => el.textContent = STORE.hours);
+    $('#link-maps').href = STORE.maps;
+    $('#year').textContent = new Date().getFullYear();
+
+    // PO Countdown
+    const deadline = new Date(STORE.poDeadline);
+    function tick() {
+      const diff = deadline - new Date();
+      if (diff <= 0) {
+        $('#countdown').innerHTML = `<p class="col-span-4 text-xs font-semibold py-2">Batch Pre-Order Sedang Berjalan</p>`;
+        return;
+      }
+      const parts = [Math.floor(diff / 864e5), Math.floor(diff / 36e5) % 24, Math.floor(diff / 6e4) % 60, Math.floor(diff / 1e3) % 60];
+      $('#countdown').innerHTML = parts.map((v, i) =>
+        `<div class="bg-white rounded-xl py-2 border border-neutral-100 shadow-sm"><p class="font-serif text-lg font-semibold leading-none">${String(v).padStart(2, '0')}</p><p class="text-[9px] uppercase tracking-wider text-neutral-400 mt-1">${['hari', 'jam', 'men', 'dtk'][i]}</p></div>`).join('');
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Toast
+    let toastTimer;
+    function toast(msg) {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-2'), 1800);
+    }
+
+    // Cart state
+    const selected = {};
+    PRODUCTS.forEach(p => selected[p.id] = 0);
+    let activeCat = 'semua';
+    let cart = [];
+
+    const lineOf = (it) => { const p = byId(it.id), v = p.variants[it.v]; return { p, v, qty: it.qty, sub: v.price * it.qty }; };
+    const cartTotal = () => cart.reduce((s, it) => s + lineOf(it).sub, 0);
+    const cartQty = () => cart.reduce((s, it) => s + it.qty, 0);
+
+    function addToCart(id, v) {
+      const p = byId(id);
+      if (!p || !p.variants[v]) return;
+      const found = cart.find(it => it.id === id && it.v === v);
+      if (found) found.qty += 1; else cart.push({ id, v, qty: 1 });
+      renderCart();
+      toast(`${p.name} ditambahkan ke pesanan`);
+    }
+
+    function changeQty(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const qty = cartQty(), total = cartTotal();
+      $$('.cart-count').forEach(c => c.textContent = qty);
+      $('#cart-total').textContent = rupiah(total);
+      $('#checkout').disabled = cart.length === 0;
+      $('#cart-form').classList.toggle('hidden', cart.length === 0);
+
+      $('#cart-items').innerHTML = cart.length === 0
+        ? `<div class="text-center py-12"><svg class="w-10 h-10 mx-auto text-neutral-300" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><p class="mt-3 text-xs text-neutral-400">Keranjang pesanan masih kosong</p></div>`
+        : cart.map((it, i) => {
+            const { p, v, sub } = lineOf(it);
+            return `
+            <div class="flex gap-3 items-center bg-neutral-50/70 rounded-2xl border border-neutral-100 p-2.5">
+              <img src="${p.img}" alt="${p.name}" class="w-14 h-14 rounded-xl object-cover bg-neutral-100 shrink-0" />
+              <div class="flex-1 min-w-0">
+                <p class="font-medium text-xs text-neutral-900 truncate">${p.name}</p>
+                <p class="text-[11px] text-neutral-400">${v.label} • ${rupiah(v.price)}</p>
+                <p class="font-semibold text-xs text-neutral-900 mt-0.5">${rupiah(sub)}</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button data-qty="${i}:-1" aria-label="Kurangi" class="w-7 h-7 rounded-full border border-neutral-200 hover:border-[#442718] flex items-center justify-center text-xs font-semibold">">−</button>
+                <span class="w-5 text-center text-xs font-semibold">${it.qty}</span>
+                <button data-qty="${i}:1" aria-label="Tambah" class="w-7 h-7 rounded-full border border-neutral-200 hover:border-[#442718] flex items-center justify-center text-xs font-semibold">+</button>
+              </div>
+            </div>`;
+          }).join('');
+    }
+
+    function openCart() {
+      $('#cart').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => $('#cart-panel').classList.remove('translate-x-full'));
+    }
+    function closeCart() {
+      $('#cart-panel').classList.add('translate-x-full');
+      document.body.style.overflow = '';
+      setTimeout(() => $('#cart').classList.add('hidden'), 300);
+    }
+
+    $('#checkout').addEventListener('click', () => {
+      if (!cart.length) return;
+      const name = $('#buyer-name').value.trim();
+      if (!name) { toast('Silakan isi nama pemesan'); $('#buyer-name').focus(); return; }
+      const dateVal = $('#buyer-date').value || '-';
+      const ship = $('#buyer-ship').value;
+      const addr = $('#buyer-address').value.trim() || '-';
+      const card = $('#buyer-card').value.trim();
+      const note = $('#buyer-note').value.trim();
+      const total = cartTotal();
+
+      const lines = cart.map((it, i) => {
+        const { p, v, qty, sub } = lineOf(it);
+        return `${i + 1}. ${p.name} (${v.label}) x${qty} = ${rupiah(sub)}`;
+      }).join('\n');
+
+      const msg =
+        `Halo ${STORE.name},\nSaya ingin melakukan pemesanan:\n\n` +
+        `DETAIL PESANAN:\n${lines}\n` +
+        `TOTAL: ${rupiah(total)} (${cartQty()} item)\n\n` +
+        `DATA PEMESAN:\n` +
+        `Nama: ${name}\n` +
+        `Tanggal Kirim: ${dateVal}\n` +
+        `Metode: ${ship}\n` +
+        `Alamat: ${addr}\n` +
+        (card ? `Kartu Ucapan: "${card}"\n` : '') +
+        (note ? `Catatan: ${note}\n` : '') +
+        `\nMohon konfirmasi ketersediaan slot dan rincian pembayarannya. Terima kasih.`;
+      window.open(waLink(msg), '_blank');
+    });
+
+    function renderFilters() {
+      $('#filters').innerHTML = CATEGORIES.map(c => {
+        const n = c.key === 'semua' ? PRODUCTS.length : PRODUCTS.filter(p => p.category === c.key).length;
+        return `
+        <button data-cat="${c.key}" class="shrink-0 text-xs font-medium px-4 py-2 rounded-full border transition
+          ${c.key === activeCat ? 'bg-[#442718] text-white border-[#442718]' : 'bg-white text-neutral-600 border-neutral-200 hover:border-[#442718]'}">${c.label} <span class="opacity-50 text-[10px] ml-1">(${n})</span></button>`;
+      }).join('');
+    }
+
+    function card(p) {
+      const vi = selected[p.id], v = p.variants[vi];
+      return `
+      <article class="group flex flex-col bg-white rounded-2xl border border-neutral-200/90 overflow-hidden hover:border-[#442718] hover:shadow-sm transition">
+        <div class="relative aspect-square bg-neutral-100 overflow-hidden">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          ${p.tag ? `<span class="absolute top-2.5 left-2.5 bg-white/95 text-neutral-900 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md shadow-sm">${p.tag}</span>` : ''}
+        </div>
+        <div class="flex flex-col flex-1 p-3.5 sm:p-4">
+          <p class="text-[10px] uppercase tracking-wider text-neutral-400 font-semibold">${catLabel(p.category)}</p>
+          <h3 class="mt-1 font-serif text-sm sm:text-base font-normal text-neutral-900 leading-snug line-clamp-1">${p.name}</h3>
+          <p class="mt-1 text-xs text-neutral-500 line-clamp-2">${p.desc}</p>
+          
+          <div class="mt-3 flex flex-wrap gap-1" role="radiogroup">
+            ${p.variants.map((x, i) => `
+              <button data-variant="${p.id}:${i}" role="radio" aria-checked="${i === vi}"
+                class="text-[10px] font-medium px-2 py-1 rounded-md border transition
+                ${i === vi ? 'bg-[#442718] text-white border-[#442718]' : 'border-neutral-200 text-neutral-600 hover:border-[#442718]'}">${x.label}</button>`).join('')}
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] text-neutral-400 uppercase tracking-wider">Harga</p>
+              <p class="font-serif text-base sm:text-lg font-normal text-neutral-900">${rupiah(v.price)}</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button data-add="${p.id}" aria-label="Tambah pesanan"
+                class="inline-flex items-center gap-1 bg-[#442718] hover:bg-[#583320] text-white text-xs font-medium px-3 py-2 rounded-lg transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Pesan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function renderProducts() {
+      const list = PRODUCTS.filter(p => activeCat === 'semua' || p.category === activeCat);
+      $('#product-grid').innerHTML = list.map(card).join('');
+      $('#empty').classList.toggle('hidden', list.length > 0);
+      $('#result-count').textContent = `${list.length} item katalog`;
+    }
+
+    document.addEventListener('click', (e) => {
+      const t = e.target;
+      const cat = t.closest('[data-cat]');
+      if (cat) { activeCat = cat.dataset.cat; renderFilters(); renderProducts(); return; }
+      const vb = t.closest('[data-variant]');
+      if (vb && !vb.disabled) {
+        const [id, i] = vb.dataset.variant.split(':').map(Number);
+        selected[id] = i; renderProducts(); return;
+      }
+      const add = t.closest('[data-add]');
+      if (add) { const id = +add.dataset.add; addToCart(id, selected[id]); return; }
+      const q = t.closest('[data-qty]');
+      if (q) { const [idx, d] = q.dataset.qty.split(':').map(Number); changeQty(idx, d); return; }
+      if (t.closest('[data-close-cart]')) { closeCart(); return; }
+      if (t.closest('[data-open-cart]')) { openCart(); return; }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCart(); });
+
+    renderFilters();
+    renderProducts();
+    renderCart();
+  </script>
+  <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
+  <a href="https://wa.me/6281234567890?text=Halo%20Dapur%20Laras%2C%20saya%20mau%20konsultasi%20hampers%20dan%20kue%20kering" target="_blank" rel="noopener" class="fixed bottom-6 left-6 z-40 flex items-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white px-3.5 py-2.5 rounded-full shadow-lg shadow-[#25D366]/20 transition-all hover:scale-105 text-xs font-semibold" title="Chat WhatsApp Admin Dapur Laras">
+    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.9.99 6.7 2.78a9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.47-9.47 9.47zM20.1 3.9A11.33 11.33 0 0 0 12.04.56C5.76.56.66 5.66.66 11.94c0 2 .52 3.96 1.52 5.69L.56 23.5l6.03-1.58a11.36 11.36 0 0 0 5.44 1.39h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.33-8.04z"/></svg>
+    <span>Chat Admin WA</span>
+  </a>
+
+  <!-- Auto-Sync Admin WhatsApp & Data -->
+  <script>
+    /* AUTO_SYNC_ADMIN_hampers_wa_number */
+    (function() {
+      const KEY_WA = "hampers_wa_number";
+      const KEY_DATA = "hampers_products_data";
+
+      function syncAdminSettings() {
+        const savedWa = localStorage.getItem(KEY_WA);
+        if (savedWa) {
+          document.querySelectorAll('a[href*="wa.me/"]').forEach(a => {
+            a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + savedWa);
+          });
+          if (typeof CAFE_WA_NUMBER !== 'undefined') CAFE_WA_NUMBER = savedWa;
+          if (typeof SNEAK_WA_NUMBER !== 'undefined') SNEAK_WA_NUMBER = savedWa;
+        }
+      }
+      syncAdminSettings();
+      window.addEventListener('storage', syncAdminSettings);
+    })();
+  </script>
+</body>
+</html>
