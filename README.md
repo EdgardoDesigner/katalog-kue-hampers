@@ -2,7 +2,9 @@
 
 Website katalog kue homemade, hampers, dan artisan bakery dengan pemesanan langsung melalui WhatsApp. Cocok untuk UMKM kuliner yang ingin punya etalase online tanpa biaya server dan tanpa ribet kelola database.
 
-**🌐 Demo Live:** https://katalog-kue-hampers.vercel.app
+**🌐 Demo Live:** https://dapur-laras.vercel.app
+
+**📦 Repository:** https://github.com/EdgardoDesigner/dapur-laras
 
 ## ✨ Fitur Utama
 
